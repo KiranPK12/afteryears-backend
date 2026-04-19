@@ -14,17 +14,17 @@ import org.springframework.data.annotation.TypeAlias;
 @TypeAlias("FITNESS")
 public class FitnessData implements BaseData {
 
-	@NotBlank
-	private String activity;
+  @NotBlank
+  private String activity;
 
-	@NotNull
-	@PositiveOrZero
-	private Integer durationMinutes;
+  @NotNull
+  @PositiveOrZero
+  private Integer durationMinutes;
 
-	private Double distanceKm;
+  private Double distanceKm;
 
-	@Override
-	public EntryType type() {
-		return EntryType.FITNESS;
-	}
+  @Override
+  public EntryType type() {
+    return EntryType.FITNESS;
+  }
 }

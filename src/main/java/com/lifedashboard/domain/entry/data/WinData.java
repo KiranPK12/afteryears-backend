@@ -12,13 +12,13 @@ import org.springframework.data.annotation.TypeAlias;
 @TypeAlias("WIN")
 public class WinData implements BaseData {
 
-	@NotBlank
-	private String title;
+  @NotBlank
+  private String title;
 
-	private String description;
+  private String description;
 
-	@Override
-	public EntryType type() {
-		return EntryType.WIN;
-	}
+  @Override
+  public EntryType type() {
+    return EntryType.WIN;
+  }
 }

@@ -2,7 +2,9 @@ package com.lifedashboard.domain.entry;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
+
 import java.time.Instant;
+
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -20,30 +22,30 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @NoArgsConstructor
 public class Entry {
 
-	@Id
-	private String id;
+  @Id
+  private String id;
 
-	@Indexed
-	@NotNull
-	private String userId;
+  @Indexed
+  @NotNull
+  private String userId;
 
-	@Indexed
-	@NotNull
-	private EntryType type;
+  @Indexed
+  @NotNull
+  private EntryType type;
 
-	@NotNull
-	@Valid
-	private BaseData data;
+  @NotNull
+  @Valid
+  private BaseData data;
 
-	@CreatedDate
-	private Instant createdAt;
+  @CreatedDate
+  private Instant createdAt;
 
-	@LastModifiedDate
-	private Instant updatedAt;
+  @LastModifiedDate
+  private Instant updatedAt;
 
-	public Entry(String userId, EntryType type, BaseData data) {
-		this.userId = userId;
-		this.type = type;
-		this.data = data;
-	}
+  public Entry(String userId, EntryType type, BaseData data) {
+    this.userId = userId;
+    this.type = type;
+    this.data = data;
+  }
 }

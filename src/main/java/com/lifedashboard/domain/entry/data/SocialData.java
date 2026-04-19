@@ -12,13 +12,13 @@ import org.springframework.data.annotation.TypeAlias;
 @TypeAlias("SOCIAL")
 public class SocialData implements BaseData {
 
-	@NotBlank
-	private String personOrGroup;
+  @NotBlank
+  private String personOrGroup;
 
-	private String context;
+  private String context;
 
-	@Override
-	public EntryType type() {
-		return EntryType.SOCIAL;
-	}
+  @Override
+  public EntryType type() {
+    return EntryType.SOCIAL;
+  }
 }

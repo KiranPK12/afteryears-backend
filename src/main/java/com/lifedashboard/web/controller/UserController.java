@@ -22,23 +22,25 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class UserController {
 
-	private static final String BEARER_JWT = "bearer-jwt";
+  private static final String BEARER_JWT = "bearer-jwt";
 
-	private final UserService userService;
+  private final UserService userService;
 
-	/**
-	 * Syncs the authenticated user from Auth0 into MongoDB. The UI must send the same Bearer access token as for other
-	 * API calls (header {@code Authorization: Bearer <token>}); the token is forwarded server-side to Auth0
-	 * {@code /userinfo}.
-	 */
-	@PostMapping("/me/sync")
-	@ResponseStatus(HttpStatus.OK)
-	@Operation(
-			summary = "Sync current user from Auth0",
-			description = "Fetches Auth0 /userinfo using the request Bearer token and upserts the `users` collection.",
-			security = @SecurityRequirement(name = BEARER_JWT))
-	public UserSyncResponse syncMe(@AuthenticationPrincipal Jwt jwt) {
-		log.debug("POST /users/me/sync sub={}", jwt.getSubject());
-		return userService.syncCurrentUserFromAuth0(jwt);
-	}
+  /**
+   * Syncs the authenticated user from Auth0 into MongoDB. The UI must send the same Bearer
+   * access token as for other
+   * API calls (header {@code Authorization: Bearer <token>}); the token is forwarded server-side
+   * to Auth0
+   * {@code /userinfo}.
+   */
+  @PostMapping("/me/sync")
+  @ResponseStatus(HttpStatus.OK)
+  @Operation(summary = "Sync current user from Auth0",
+      description = "Fetches Auth0 /userinfo using the request Bearer token and upserts the "
+          + "`users` collection.",
+      security = @SecurityRequirement(name = BEARER_JWT))
+  public UserSyncResponse syncMe(@AuthenticationPrincipal Jwt jwt) {
+    log.debug("POST /users/me/sync sub={}", jwt.getSubject());
+    return userService.syncCurrentUserFromAuth0(jwt);
+  }
 }

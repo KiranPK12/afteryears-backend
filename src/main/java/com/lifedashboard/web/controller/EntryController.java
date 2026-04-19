@@ -5,8 +5,10 @@ import com.lifedashboard.web.dto.CreateEntryRequest;
 import com.lifedashboard.web.dto.EntryResponse;
 import com.lifedashboard.web.dto.StatsResponse;
 import jakarta.validation.Valid;
+
 import java.util.List;
 import java.util.Optional;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -25,35 +27,39 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class EntryController {
 
-	private final EntryService entryService;
+  private final EntryService entryService;
 
-	@PostMapping
-	@ResponseStatus(HttpStatus.CREATED)
-	public EntryResponse create(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody CreateEntryRequest request) {
-		String subject = jwt.getSubject();
-		log.debug("POST /entries sub={}", subject);
-		return entryService.create(subject, Optional.ofNullable(jwt.getClaimAsString("email")), nameClaim(jwt), request);
-	}
+  @PostMapping
+  @ResponseStatus(HttpStatus.CREATED)
+  public EntryResponse create(@AuthenticationPrincipal Jwt jwt,
+      @Valid @RequestBody CreateEntryRequest request) {
+    String subject = jwt.getSubject();
+    log.debug("POST /entries sub={}", subject);
+    return entryService.create(subject, Optional.ofNullable(jwt.getClaimAsString("email")),
+        nameClaim(jwt), request);
+  }
 
-	@GetMapping
-	public List<EntryResponse> list(@AuthenticationPrincipal Jwt jwt) {
-		String subject = jwt.getSubject();
-		log.debug("GET /entries sub={}", subject);
-		return entryService.listForUser(subject, Optional.ofNullable(jwt.getClaimAsString("email")), nameClaim(jwt));
-	}
+  @GetMapping
+  public List<EntryResponse> list(@AuthenticationPrincipal Jwt jwt) {
+    String subject = jwt.getSubject();
+    log.debug("GET /entries sub={}", subject);
+    return entryService.listForUser(subject, Optional.ofNullable(jwt.getClaimAsString("email")),
+        nameClaim(jwt));
+  }
 
-	@GetMapping("/stats")
-	public StatsResponse stats(@AuthenticationPrincipal Jwt jwt) {
-		String subject = jwt.getSubject();
-		log.debug("GET /entries/stats sub={}", subject);
-		return entryService.statsForUser(subject, Optional.ofNullable(jwt.getClaimAsString("email")), nameClaim(jwt));
-	}
+  @GetMapping("/stats")
+  public StatsResponse stats(@AuthenticationPrincipal Jwt jwt) {
+    String subject = jwt.getSubject();
+    log.debug("GET /entries/stats sub={}", subject);
+    return entryService.statsForUser(subject, Optional.ofNullable(jwt.getClaimAsString("email")),
+        nameClaim(jwt));
+  }
 
-	private static Optional<String> nameClaim(Jwt jwt) {
-		String name = jwt.getClaimAsString("name");
-		if (name != null && !name.isBlank()) {
-			return Optional.of(name);
-		}
-		return Optional.ofNullable(jwt.getClaimAsString("nickname"));
-	}
+  private static Optional<String> nameClaim(Jwt jwt) {
+    String name = jwt.getClaimAsString("name");
+    if (name != null && !name.isBlank()) {
+      return Optional.of(name);
+    }
+    return Optional.ofNullable(jwt.getClaimAsString("nickname"));
+  }
 }

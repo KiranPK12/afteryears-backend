@@ -13,19 +13,19 @@ import org.springframework.data.annotation.TypeAlias;
 @TypeAlias("PLACE")
 public class PlaceData implements BaseData {
 
-	@NotBlank
-	private String name;
+  @NotBlank
+  private String name;
 
-	private String address;
+  private String address;
 
-	@NotNull
-	private Double latitude;
+  @NotNull
+  private Double latitude;
 
-	@NotNull
-	private Double longitude;
+  @NotNull
+  private Double longitude;
 
-	@Override
-	public EntryType type() {
-		return EntryType.PLACE;
-	}
+  @Override
+  public EntryType type() {
+    return EntryType.PLACE;
+  }
 }

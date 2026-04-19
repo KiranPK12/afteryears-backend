@@ -8,7 +8,7 @@ import org.springframework.data.mongodb.config.EnableMongoAuditing;
 @EnableMongoAuditing
 public class LifeDashboardApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(LifeDashboardApplication.class, args);
-	}
+  public static void main(String[] args) {
+    SpringApplication.run(LifeDashboardApplication.class, args);
+  }
 }

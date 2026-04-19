@@ -12,13 +12,13 @@ import org.springframework.data.annotation.TypeAlias;
 @TypeAlias("MILESTONE")
 public class MilestoneData implements BaseData {
 
-	@NotBlank
-	private String title;
+  @NotBlank
+  private String title;
 
-	private String significance;
+  private String significance;
 
-	@Override
-	public EntryType type() {
-		return EntryType.MILESTONE;
-	}
+  @Override
+  public EntryType type() {
+    return EntryType.MILESTONE;
+  }
 }

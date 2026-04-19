@@ -4,7 +4,9 @@ import com.lifedashboard.domain.entry.BaseData;
 import com.lifedashboard.domain.entry.EntryType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+
 import java.time.LocalDate;
+
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.TypeAlias;
@@ -14,19 +16,19 @@ import org.springframework.data.annotation.TypeAlias;
 @TypeAlias("TRIP")
 public class TripData implements BaseData {
 
-	@NotBlank
-	private String destination;
+  @NotBlank
+  private String destination;
 
-	@NotNull
-	private LocalDate startDate;
+  @NotNull
+  private LocalDate startDate;
 
-	@NotNull
-	private LocalDate endDate;
+  @NotNull
+  private LocalDate endDate;
 
-	private String notes;
+  private String notes;
 
-	@Override
-	public EntryType type() {
-		return EntryType.TRIP;
-	}
+  @Override
+  public EntryType type() {
+    return EntryType.TRIP;
+  }
 }

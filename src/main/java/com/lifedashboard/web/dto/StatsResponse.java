@@ -1,6 +1,7 @@
 package com.lifedashboard.web.dto;
 
 import com.lifedashboard.domain.entry.EntryType;
+
 import java.util.Map;
 
 /**

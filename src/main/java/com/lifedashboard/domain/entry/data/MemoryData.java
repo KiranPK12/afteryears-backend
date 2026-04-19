@@ -12,13 +12,13 @@ import org.springframework.data.annotation.TypeAlias;
 @TypeAlias("MEMORY")
 public class MemoryData implements BaseData {
 
-	@NotBlank
-	private String title;
+  @NotBlank
+  private String title;
 
-	private String snippet;
+  private String snippet;
 
-	@Override
-	public EntryType type() {
-		return EntryType.MEMORY;
-	}
+  @Override
+  public EntryType type() {
+    return EntryType.MEMORY;
+  }
 }
